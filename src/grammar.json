@@ -703,8 +703,17 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "SYMBOL",
-            "name": "word"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "word"
+              },
+              {
+                "type": "PATTERN",
+                "value": "%(\\$+|%)[A-Za-z._?][A-Za-z0-9_$#@~.?]*"
+              }
+            ]
           }
         },
         {
@@ -727,7 +736,7 @@
                     "type": "ALIAS",
                     "content": {
                       "type": "PATTERN",
-                      "value": "(\\\\\\r?\\n|[^;\\n])*"
+                      "value": "(\\\\\\r?\\n|[^;\\r\\n])*"
                     },
                     "named": true,
                     "value": "preproc_arg"
@@ -881,7 +890,7 @@
             "type": "ALIAS",
             "content": {
               "type": "PATTERN",
-              "value": "(\\\\\\r?\\n|[^;\\n])*"
+              "value": "(\\\\\\r?\\n|[^;\\r\\n])*"
             },
             "named": true,
             "value": "preproc_arg"
@@ -1035,8 +1044,17 @@
           }
         },
         {
-          "type": "PATTERN",
-          "value": "%[eE][nN][dD][mM][aA][cC][rR][oO]"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "PATTERN",
+              "value": "%[eE][nN][dD][mM][aA][cC][rR][oO]"
+            },
+            {
+              "type": "PATTERN",
+              "value": "%[eE][nN][dD][mM]"
+            }
+          ]
         }
       ]
     },
@@ -2435,8 +2453,8 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "SYMBOL",
-            "name": "word"
+            "type": "PATTERN",
+            "value": "[^; \\t\\r\\n]+"
           }
         },
         {
@@ -6160,7 +6178,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "%(\\$|\\$\\$|%)[A-Za-z._?][A-Za-z0-9_$#@~.?]*"
+          "value": "%(\\$+|%)[A-Za-z._?][A-Za-z0-9_$#@~.?]*"
         },
         {
           "type": "CHOICE",

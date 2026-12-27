@@ -109,7 +109,11 @@ module.exports = grammar({
         '%DEFALIAS', '%IDEFALIAS',
         '%STRCAT', '%STRLEN', '%SUBSTR',
       ].map(ci)),
-      field('name', $.word),
+      field('name', choice(
+        $.word,
+        // macro local and context local
+        /%(\$+|%)[A-Za-z._?][A-Za-z0-9_$#@~.?]*/,
+      )),
       choice(
         seq(
           token.immediate(/[^(]/), // hack to get preproc_function_def over preproc_def
@@ -153,7 +157,7 @@ module.exports = grammar({
       field('default', repeatSep($._expression, ',')),
       /\r?\n/,
       field('body', $.body),
-      ci('%ENDMACRO'),
+      choice(...['%ENDMACRO', '%ENDM'].map(ci)),
     ),
     preproc_multiline_unmacro: $ => seq(
       ci('%UNMACRO'),
@@ -335,7 +339,7 @@ module.exports = grammar({
     )), // 'PROGBITS', 'NOBITS', 'ALIGN='critical_expression, 'START='critical_expression, 'VSTART='critical_expression, 'FOLLOWS='word, 'VFOLLOWS='word
     assembl_directive_sections: $ => seq(
       choice(...['SECTION', 'SEGMENT'].map(ci)),
-      field('name', $.word),
+      field('name', /[^; \t\r\n]+/), // section name may be absolutely anything...
       optional(field('properties', $.assembl_directive_sections_properties)),
     ),
     assembl_directive_absolute: $ => seq(
@@ -764,7 +768,7 @@ module.exports = grammar({
       // "macro indirection"
       seq('%[', $._expression, ']'),
       // macro local and context local
-      /%(\$|\$\$|%)[A-Za-z._?][A-Za-z0-9_$#@~.?]*/,
+      /%(\$+|%)[A-Za-z._?][A-Za-z0-9_$#@~.?]*/,
       // macro context tokens
       choice('%?', '%??', '%*?', '%*??', '%0', '%00'),
       // macro parameters
