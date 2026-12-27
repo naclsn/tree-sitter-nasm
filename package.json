@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-nasm",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "NASM grammar with tree-sitter",
   "main": "bindings/node",
   "keywords": [
@@ -33,5 +33,8 @@
         "nasm"
       ]
     }
-  ]
+  ],
+  "allowScripts": {
+    "tree-sitter-cli@0.20.8": true
+  }
 }

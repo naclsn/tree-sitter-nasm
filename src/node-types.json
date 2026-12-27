@@ -559,16 +559,6 @@
     "type": "assembl_directive_primitive_sections",
     "named": true,
     "fields": {
-      "name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "word",
-            "named": true
-          }
-        ]
-      },
       "properties": {
         "multiple": false,
         "required": false,
@@ -637,16 +627,6 @@
     "type": "assembl_directive_sections",
     "named": true,
     "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "word",
-            "named": true
-          }
-        ]
-      },
       "properties": {
         "multiple": false,
         "required": false,

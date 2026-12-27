@@ -71,3 +71,45 @@ x86_64 sys_write
         (instruction
           (actual_instruction
             (word)))))))
+===
+endm
+===
+%macro hi 0
+    xor rax
+%endm
+---
+(source_file
+  (preproc_multiline_macro
+    (word)
+    (preproc_multiline_macro_arg_spec)
+    (body
+      (source_line
+        (instruction
+          (actual_instruction
+            (word)
+            (operands
+              (operand
+                (register)))))))))
+===
+idk idc
+===
+%push main
+%define %$slot qword [rbp - 8]
+mov %$slot, rax
+%pop
+---
+(source_file
+  (preproc_push
+    (word))
+  (preproc_def
+    (preproc_arg))
+  (source_line
+    (instruction
+      (actual_instruction
+        (word)
+        (operands
+          (operand
+            (preproc_expression))
+          (operand
+            (register))))))
+  (preproc_pop))

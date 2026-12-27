@@ -179,3 +179,25 @@ buffer: db      'hello, world'
         (instruction
           (actual_instruction
             (word)))))))
+===
+section/segment
+===
+global intvar
+section .bss
+
+intvar resd     1
+
+section .note.GNU-stack noalloc noexec nowrite progbits
+---
+(source_file
+  (assembl_directive_symbols
+    (word))
+  (assembl_directive_sections)
+  (source_line
+    (label
+      (word))
+    (instruction
+      (pseudo_instruction_resx
+        (number_literal))))
+  (assembl_directive_sections
+    (assembl_directive_sections_properties)))
